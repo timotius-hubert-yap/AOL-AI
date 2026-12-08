@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CekDulu - Cek / Scan Baru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="11-style.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <span class="sb-logo"><i data-lucide="shield-check" class="ic"></i></span>
+      <div><strong>CekDulu</strong><small>Deteksi Penipuan AI</small></div>
+    </div>
+
+    <a href="03-cek.html" class="sb-scan"><i data-lucide="scan-qr-code" class="ic"></i> Cek / Scan Baru</a>
+
+    <nav class="sb-nav">
+      <a href="02-beranda.html"><i data-lucide="house" class="ic"></i> Beranda</a>
+      <a href="07-riwayat.html"><i data-lucide="history" class="ic"></i> Riwayat</a>
+      <a href="05-chatbot.html"><i data-lucide="bot" class="ic"></i> Chatbot AI</a>
+      <a href="06-edukasi.html"><i data-lucide="book-open" class="ic"></i> Edukasi</a>
+      <a href="10-keluarga.html"><i data-lucide="users" class="ic"></i> Mode Keluarga</a>
+    </nav>
+
+    <a href="09-pengaturan.html" class="sb-settings"><i data-lucide="settings" class="ic"></i> Pengaturan &amp; privasi</a>
+  </aside>
+
+  <main class="content">
+    <div class="page-head">
+      <a href="02-beranda.html" class="back-btn"><i data-lucide="arrow-left" class="ic"></i></a>
+      <div>
+        <h1>Cek apa hari ini?</h1>
+        <small>Pilih metode input atau tempel langsung teks/link yang mencurigakan</small>
+      </div>
+    </div>
+
+    <section class="cek-grid">
+      <!-- kiri: daftar metode -->
+      <div class="opt-list">
+        <button class="opt">
+          <span class="opt-icon"><i data-lucide="share" class="ic"></i></span>
+          <span class="opt-text"><strong>Bagikan dari aplikasi lain</strong><small>WhatsApp Web, email, browser</small></span>
+          <i data-lucide="chevron-right" class="ic chev"></i><i data-lucide="circle-check" class="ic check"></i>
+        </button>
+        <button class="opt">
+          <span class="opt-icon"><i data-lucide="camera" class="ic"></i></span>
+          <span class="opt-text"><strong>Scan kamera / QR</strong><small>Teks pesan atau QR code</small></span>
+          <i data-lucide="chevron-right" class="ic chev"></i><i data-lucide="circle-check" class="ic check"></i>
+        </button>
+        <button class="opt">
+          <span class="opt-icon"><i data-lucide="images" class="ic"></i></span>
+          <span class="opt-text"><strong>Unggah screenshot</strong><small>Gambar dari komputer</small></span>
+          <i data-lucide="chevron-right" class="ic chev"></i><i data-lucide="circle-check" class="ic check"></i>
+        </button>
+        <button class="opt active">
+          <span class="opt-icon"><i data-lucide="clipboard" class="ic"></i></span>
+          <span class="opt-text"><strong>Tempel teks atau link</strong><small>Dari clipboard</small></span>
+          <i data-lucide="chevron-right" class="ic chev"></i><i data-lucide="circle-check" class="ic check"></i>
+        </button>
+        <button class="opt">
+          <span class="opt-icon"><i data-lucide="mic" class="ic"></i></span>
+          <span class="opt-text"><strong>Ceritakan lewat suara</strong><small>Untuk yang malas mengetik</small></span>
+          <i data-lucide="chevron-right" class="ic chev"></i><i data-lucide="circle-check" class="ic check"></i>
+        </button>
+      </div>
+
+      <!-- kanan: kotak input -->
+      <div class="input-card">
+        <h2>Tempel teks pesan, link, atau nomor</h2>
+        <p>AI akan memeriksa pola bahasa mendesak, reputasi domain, dan kesesuaian instansi.</p>
+        <textarea id="input-cek" placeholder="Ketik atau tempel di sini…"></textarea>
+        <div class="input-foot">
+          <small>Data otomatis dihapus setelah analisis</small>
+          <button type="button" id="btn-analisis" class="btn-analisis"><i data-lucide="search" class="ic"></i> Analisis Sekarang</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- LAYAR LOADING -->
+  <div class="loading" id="loading">
+    <div class="ld-top">
+      <div class="ld-brand">
+        <span class="sb-logo"><i data-lucide="shield-check" class="ic"></i></span>
+        <strong>CekDulu</strong>
+      </div>
+      <button type="button" class="ld-close" id="ld-close"><i data-lucide="x" class="ic"></i></button>
+    </div>
+
+    <div class="ld-center">
+      <span class="ld-icon"><i data-lucide="text-search" class="ic-lg"></i></span>
+      <h2>Menganalisis</h2>
+      <p>Sebentar, kami periksa…</p>
+
+      <ul class="ld-steps">
+        <li class="step current">
+          <i data-lucide="circle" class="ic s-wait"></i><i data-lucide="arrow-right" class="ic s-now"></i><i data-lucide="circle-check" class="ic s-done"></i>
+          <span>Membaca teks pesan</span>
+        </li>
+        <li class="step">
+          <i data-lucide="circle" class="ic s-wait"></i><i data-lucide="arrow-right" class="ic s-now"></i><i data-lucide="circle-check" class="ic s-done"></i>
+          <span>Memeriksa link dan domain</span>
+        </li>
+        <li class="step">
+          <i data-lucide="circle" class="ic s-wait"></i><i data-lucide="arrow-right" class="ic s-now"></i><i data-lucide="circle-check" class="ic s-done"></i>
+          <span>Mencocokkan pola penipuan</span>
+        </li>
+        <li class="step">
+          <i data-lucide="circle" class="ic s-wait"></i><i data-lucide="arrow-right" class="ic s-now"></i><i data-lucide="circle-check" class="ic s-done"></i>
+          <span>Menghitung skor risiko</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ld-foot"><i data-lucide="clock" class="ic-sm"></i> Biasanya kurang dari 5 detik</div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="12-script.js"></script>
+</body>
+</html>

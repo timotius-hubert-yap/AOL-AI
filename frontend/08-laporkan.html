@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CekDulu - Laporkan Penipuan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="11-style.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <span class="sb-logo"><i data-lucide="shield-check" class="ic"></i></span>
+      <div><strong>CekDulu</strong><small>Deteksi Penipuan AI</small></div>
+    </div>
+
+    <a href="03-cek.html" class="sb-scan"><i data-lucide="scan-qr-code" class="ic"></i> Cek / Scan Baru</a>
+
+    <nav class="sb-nav">
+      <a href="02-beranda.html"><i data-lucide="house" class="ic"></i> Beranda</a>
+      <a href="07-riwayat.html"><i data-lucide="history" class="ic"></i> Riwayat</a>
+      <a href="05-chatbot.html"><i data-lucide="bot" class="ic"></i> Chatbot AI</a>
+      <a href="06-edukasi.html"><i data-lucide="book-open" class="ic"></i> Edukasi</a>
+      <a href="10-keluarga.html"><i data-lucide="users" class="ic"></i> Mode Keluarga</a>
+    </nav>
+
+    <a href="09-pengaturan.html" class="sb-settings"><i data-lucide="settings" class="ic"></i> Pengaturan &amp; privasi</a>
+  </aside>
+
+  <main class="content">
+    <div class="lp-head">
+      <h1>Laporkan penipuan</h1>
+      <small>Bantu lindungi pengguna lain dengan melaporkan nomor, link, atau pesan penipuan.</small>
+    </div>
+
+    <section class="lp-grid">
+      <!-- form -->
+      <div class="lp-card">
+        <label class="lp-label">Jenis laporan</label>
+        <div class="seg" id="seg">
+          <button type="button" class="seg-btn active">Nomor</button>
+          <button type="button" class="seg-btn">Link</button>
+          <button type="button" class="seg-btn">Pesan</button>
+        </div>
+
+        <label class="lp-label" for="lp-target">Nomor / link yang dilaporkan</label>
+        <input type="text" id="lp-target" class="lp-input mono" placeholder="+62 8xxx xxx xxxx">
+
+        <label class="lp-label" for="lp-modus">Modus</label>
+        <div class="select-wrap">
+          <select id="lp-modus" class="lp-input">
+            <option value="" selected disabled>Pilih modus</option>
+            <option>Mengaku dari bank</option>
+            <option>Paket kurir palsu</option>
+            <option>Undangan APK</option>
+            <option>Lowongan kerja palsu</option>
+            <option>Mama minta pulsa</option>
+            <option>Lainnya</option>
+          </select>
+          <i data-lucide="chevron-down" class="ic-sm"></i>
+        </div>
+
+        <label class="lp-label" for="lp-cerita">Ceritakan singkat</label>
+        <textarea id="lp-cerita" class="lp-input" placeholder="Mengaku dari bank dan meminta OTP…"></textarea>
+
+        <label class="lp-check">
+          <input type="checkbox" checked>
+          <span>Saya setuju laporan ini ditampilkan secara anonim</span>
+        </label>
+
+        <button type="button" class="lp-submit"><i data-lucide="send" class="ic"></i> Kirim laporan</button>
+      </div>
+
+      <!-- kanal resmi -->
+      <aside class="lp-side">
+        <h2>Atau laporkan ke kanal resmi</h2>
+        <p>Jika sudah terjadi transaksi atau penyalahgunaan data, segera hubungi kanal pengaduan resmi pemerintah dan OJK.</p>
+        <a href="https://cekrekening.id" target="_blank" class="ch mono blue">cekrekening.id</a>
+        <a href="https://aduannomor.id" target="_blank" class="ch mono blue">aduannomor.id</a>
+        <span class="ch">OJK 157</span>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="12-script.js"></script>
+</body>
+</html>

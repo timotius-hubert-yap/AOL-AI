@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CekDulu - Chatbot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="11-style.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <span class="sb-logo"><i data-lucide="shield-check" class="ic"></i></span>
+      <div><strong>CekDulu</strong><small>Deteksi Penipuan AI</small></div>
+    </div>
+
+    <a href="03-cek.html" class="sb-scan"><i data-lucide="scan-qr-code" class="ic"></i> Cek / Scan Baru</a>
+
+    <nav class="sb-nav">
+      <a href="02-beranda.html"><i data-lucide="house" class="ic"></i> Beranda</a>
+      <a href="07-riwayat.html"><i data-lucide="history" class="ic"></i> Riwayat</a>
+      <a href="05-chatbot.html" class="active"><i data-lucide="bot" class="ic"></i> Chatbot AI</a>
+      <a href="06-edukasi.html"><i data-lucide="book-open" class="ic"></i> Edukasi</a>
+      <a href="10-keluarga.html"><i data-lucide="users" class="ic"></i> Mode Keluarga</a>
+    </nav>
+
+    <a href="09-pengaturan.html" class="sb-settings"><i data-lucide="settings" class="ic"></i> Pengaturan &amp; privasi</a>
+  </aside>
+
+  <main class="content chat-page">
+    <div class="chat-head">
+      <span class="bot-avatar"><i data-lucide="bot" class="ic"></i></span>
+      <div>
+        <h1>Asisten CekDulu</h1>
+        <small class="online">Siap membantu verifikasi</small>
+      </div>
+      <span class="badge-ok badge-right"><i data-lucide="shield-check" class="ic-sm"></i> Aktif 24 jam</span>
+    </div>
+
+    <section class="chat-card">
+      <div class="chat-msgs" id="chat-msgs">
+        <div class="msg bot">Halo! Ceritakan apa yang terjadi, aku bantu nilai apakah ini penipuan.</div>
+
+        <div class="msg user">Ada yang telepon ngaku dari bank, minta kode OTP.</div>
+
+        <div class="msg bot">
+          <span class="tag-bahaya"><i data-lucide="circle-x" class="ic-sm"></i> Ciri penipuan</span>
+          <p>Ini ciri penipuan. Bank resmi tidak pernah meminta OTP. Jangan berikan kode apa pun.</p>
+          <p>Apakah kamu sudah memberikan kodenya?</p>
+        </div>
+
+        <div class="chips" id="chips">
+          <button type="button" class="chip">Sudah</button>
+          <button type="button" class="chip">Belum</button>
+          <button type="button" class="chip">Tidak yakin</button>
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <input type="text" id="chat-text" placeholder="Ketik pesan…" autocomplete="off">
+        <button type="button" id="chat-send" class="btn-kirim"><i data-lucide="send" class="ic"></i> Kirim</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="12-script.js"></script>
+</body>
+</html>

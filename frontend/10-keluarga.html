@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CekDulu - Mode Keluarga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="11-style.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <span class="sb-logo"><i data-lucide="shield-check" class="ic"></i></span>
+      <div><strong>CekDulu</strong><small>Deteksi Penipuan AI</small></div>
+    </div>
+
+    <a href="03-cek.html" class="sb-scan"><i data-lucide="scan-qr-code" class="ic"></i> Cek / Scan Baru</a>
+
+    <nav class="sb-nav">
+      <a href="02-beranda.html"><i data-lucide="house" class="ic"></i> Beranda</a>
+      <a href="07-riwayat.html"><i data-lucide="history" class="ic"></i> Riwayat</a>
+      <a href="05-chatbot.html"><i data-lucide="bot" class="ic"></i> Chatbot AI</a>
+      <a href="06-edukasi.html"><i data-lucide="book-open" class="ic"></i> Edukasi</a>
+      <a href="10-keluarga.html" class="active"><i data-lucide="users" class="ic"></i> Mode Keluarga</a>
+    </nav>
+
+    <a href="09-pengaturan.html" class="sb-settings"><i data-lucide="settings" class="ic"></i> Pengaturan &amp; privasi</a>
+  </aside>
+
+  <main class="content">
+    <div class="kg-head">
+      <div class="lp-head">
+        <h1>Mode keluarga</h1>
+        <small>Pantau peringatan penipuan untuk orang tua dan keluarga terdekat.</small>
+      </div>
+      <span class="badge-ok"><i data-lucide="shield-check" class="ic-sm"></i> Dilindungi</span>
+    </div>
+
+    <section class="pg-grid">
+      <!-- kiri: anggota -->
+      <div>
+        <h3 class="pg-title">Anggota terhubung</h3>
+
+        <div class="kg-member">
+          <span class="kg-avatar kuning"><i data-lucide="user" class="ic"></i></span>
+          <div class="kg-info"><strong>Ibu</strong><small>2 peringatan minggu ini</small></div>
+          <span class="pill waspada kg-pill"><i data-lucide="triangle-alert" class="ic-sm"></i> Perlu dicek</span>
+        </div>
+
+        <div class="kg-member">
+          <span class="kg-avatar hijau"><i data-lucide="user" class="ic"></i></span>
+          <div class="kg-info"><strong>Ayah</strong><small>Tidak ada aktivitas berisiko</small></div>
+          <span class="pill aman kg-pill"><i data-lucide="shield-check" class="ic-sm"></i> Aman</span>
+        </div>
+
+        <button type="button" class="kg-invite"><i data-lucide="user-plus" class="ic"></i> Undang anggota keluarga</button>
+      </div>
+
+      <!-- kanan: peringatan terbaru -->
+      <div>
+        <h3 class="pg-title">Peringatan terbaru</h3>
+        <div class="kg-alert">
+          <p>Ibu menerima pesan "paket tertahan" berisi link mencurigakan, kemarin 15.40.</p>
+          <button type="button" class="kg-call"><i data-lucide="phone" class="ic"></i> Hubungi Ibu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="12-script.js"></script>
+</body>
+</html>

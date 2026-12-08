@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CekDulu - Beranda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="11-style.css">
+</head>
+<body class="app">
+
+  <!-- SIDEBAR (sama di semua halaman, hanya class "active" yang pindah) -->
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <span class="sb-logo"><i data-lucide="shield-check" class="ic"></i></span>
+      <div><strong>CekDulu</strong><small>Deteksi Penipuan AI</small></div>
+    </div>
+
+    <a href="03-cek.html" class="sb-scan"><i data-lucide="scan-qr-code" class="ic"></i> Cek / Scan Baru</a>
+
+    <nav class="sb-nav">
+      <a href="02-beranda.html" class="active"><i data-lucide="house" class="ic"></i> Beranda</a>
+      <a href="07-riwayat.html"><i data-lucide="history" class="ic"></i> Riwayat</a>
+      <a href="05-chatbot.html"><i data-lucide="bot" class="ic"></i> Chatbot AI</a>
+      <a href="06-edukasi.html"><i data-lucide="book-open" class="ic"></i> Edukasi</a>
+      <a href="10-keluarga.html"><i data-lucide="users" class="ic"></i> Mode Keluarga</a>
+    </nav>
+
+    <a href="09-pengaturan.html" class="sb-settings"><i data-lucide="settings" class="ic"></i> Pengaturan &amp; privasi</a>
+  </aside>
+
+  <!-- KONTEN -->
+  <main class="content">
+    <div class="topbar">
+      <div>
+        <small>Selamat siang</small>
+        <h1>Halo, Rina</h1>
+      </div>
+      <div class="user"><span>Rina Putri</span><span class="avatar">RP</span></div>
+    </div>
+
+    <section class="top-row">
+      <div class="score-card">
+        <div class="score-head">
+          <span>Skor keamanan kamu</span>
+          <span class="badge-ok"><i data-lucide="shield-check" class="ic-sm"></i> Terlindungi</span>
+        </div>
+        <div class="score-val"><strong>82/100</strong><small>Perlindungan aktif</small></div>
+      </div>
+
+      <div class="link-card">
+        <span class="lc-icon"><i data-lucide="clipboard-list" class="ic"></i></span>
+        <div class="lc-text">
+          <strong>Kamu baru menyalin link</strong>
+          <code>bit.ly/hadiah-gratis…</code>
+          <small>Periksa keamanan tautan sebelum membukanya.</small>
+        </div>
+        <a href="03-cek.html" class="lc-btn">Cek</a>
+      </div>
+    </section>
+
+    <div class="sec-head"><h2>Cek cepat</h2><small>Pilih jenis input untuk diperiksa AI</small></div>
+    <section class="quick-grid">
+      <a href="03-cek.html" class="quick">
+        <span class="q-icon"><i data-lucide="link" class="ic"></i></span>
+        <strong>Link</strong><small>Periksa tautan</small>
+      </a>
+      <a href="03-cek.html" class="quick">
+        <span class="q-icon"><i data-lucide="message-square" class="ic"></i></span>
+        <strong>Pesan</strong><small>SMS atau WA</small>
+      </a>
+      <a href="03-cek.html" class="quick">
+        <span class="q-icon"><i data-lucide="phone" class="ic"></i></span>
+        <strong>Nomor</strong><small>Penelepon asing</small>
+      </a>
+      <a href="03-cek.html" class="quick">
+        <span class="q-icon"><i data-lucide="qr-code" class="ic"></i></span>
+        <strong>QR Code</strong><small>Pindai kode</small>
+      </a>
+    </section>
+
+    <div class="sec-head"><h2>Modus terbaru</h2><a href="06-edukasi.html">Lihat semua</a></div>
+    <section class="modus-grid">
+      <div class="modus">
+        <span class="m-icon kuning"><i data-lucide="truck" class="ic"></i></span>
+        <div>
+          <strong>Paket kurir palsu</strong>
+          <p>Minta klik link pelacakan palsu dengan alasan pengiriman tertahan.</p>
+        </div>
+      </div>
+      <div class="modus">
+        <span class="m-icon merah"><i data-lucide="file-down" class="ic"></i></span>
+        <div>
+          <strong>Undangan APK</strong>
+          <p>File .apk berbahaya yang dikirim dari nomor asing untuk mencuri OTP.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="12-script.js"></script>
+</body>
+</html>

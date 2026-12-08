@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CekDulu - Edukasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="11-style.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <span class="sb-logo"><i data-lucide="shield-check" class="ic"></i></span>
+      <div><strong>CekDulu</strong><small>Deteksi Penipuan AI</small></div>
+    </div>
+
+    <a href="03-cek.html" class="sb-scan"><i data-lucide="scan-qr-code" class="ic"></i> Cek / Scan Baru</a>
+
+    <nav class="sb-nav">
+      <a href="02-beranda.html"><i data-lucide="house" class="ic"></i> Beranda</a>
+      <a href="07-riwayat.html"><i data-lucide="history" class="ic"></i> Riwayat</a>
+      <a href="05-chatbot.html"><i data-lucide="bot" class="ic"></i> Chatbot AI</a>
+      <a href="06-edukasi.html" class="active"><i data-lucide="book-open" class="ic"></i> Edukasi</a>
+      <a href="10-keluarga.html"><i data-lucide="users" class="ic"></i> Mode Keluarga</a>
+    </nav>
+
+    <a href="09-pengaturan.html" class="sb-settings"><i data-lucide="settings" class="ic"></i> Pengaturan &amp; privasi</a>
+  </aside>
+
+  <main class="content">
+    <div class="edu-head">
+      <div>
+        <h1>Kenali modusnya</h1>
+        <small>Pahami trik psikologi di balik penipuan digital</small>
+      </div>
+      <div class="tabs" id="tabs">
+        <button type="button" class="tab active" data-filter="semua">Semua</button>
+        <button type="button" class="tab" data-filter="pesan">Pesan</button>
+        <button type="button" class="tab" data-filter="telepon">Telepon</button>
+        <button type="button" class="tab" data-filter="link">Link</button>
+      </div>
+    </div>
+
+    <section class="edu-grid" id="edu-grid">
+      <article class="edu-card" data-kategori="pesan telepon">
+        <div>
+          <strong>Mama minta pulsa</strong>
+          <p>Pura-pura jadi keluarga.</p>
+          <span class="baca">3 menit baca</span>
+        </div>
+        <span class="edu-icon"><i data-lucide="users" class="ic"></i></span>
+      </article>
+
+      <article class="edu-card" data-kategori="link pesan">
+        <div>
+          <strong>Phishing akun bank</strong>
+          <p>Link palsu mirip situs asli.</p>
+          <span class="baca">4 menit baca</span>
+        </div>
+        <span class="edu-icon"><i data-lucide="landmark" class="ic"></i></span>
+      </article>
+
+      <article class="edu-card" data-kategori="pesan">
+        <div>
+          <strong>Lowongan kerja palsu</strong>
+          <p>Minta biaya administrasi.</p>
+          <span class="baca">2 menit baca</span>
+        </div>
+        <span class="edu-icon"><i data-lucide="briefcase" class="ic"></i></span>
+      </article>
+
+      <article class="edu-card" data-kategori="link">
+        <div>
+          <strong>QR code palsu</strong>
+          <p>Tempelan QR di tempat umum.</p>
+          <span class="baca">3 menit baca</span>
+        </div>
+        <span class="edu-icon"><i data-lucide="qr-code" class="ic"></i></span>
+      </article>
+    </section>
+
+    <section class="kuis">
+      <div>
+        <strong>Kuis singkat</strong>
+        <p>Uji apakah kamu bisa membedakan pesan asli dan palsu.</p>
+      </div>
+      <button type="button" class="kuis-btn">Mulai</button>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="12-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CekDulu - Riwayat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="11-style.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <span class="sb-logo"><i data-lucide="shield-check" class="ic"></i></span>
+      <div><strong>CekDulu</strong><small>Deteksi Penipuan AI</small></div>
+    </div>
+
+    <a href="03-cek.html" class="sb-scan"><i data-lucide="scan-qr-code" class="ic"></i> Cek / Scan Baru</a>
+
+    <nav class="sb-nav">
+      <a href="02-beranda.html"><i data-lucide="house" class="ic"></i> Beranda</a>
+      <a href="07-riwayat.html" class="active"><i data-lucide="history" class="ic"></i> Riwayat</a>
+      <a href="05-chatbot.html"><i data-lucide="bot" class="ic"></i> Chatbot AI</a>
+      <a href="06-edukasi.html"><i data-lucide="book-open" class="ic"></i> Edukasi</a>
+      <a href="10-keluarga.html"><i data-lucide="users" class="ic"></i> Mode Keluarga</a>
+    </nav>
+
+    <a href="09-pengaturan.html" class="sb-settings"><i data-lucide="settings" class="ic"></i> Pengaturan &amp; privasi</a>
+  </aside>
+
+  <main class="content">
+    <div class="edu-head">
+      <div>
+        <h1>Riwayat pengecekan</h1>
+        <small>5 pengecekan terakhir</small>
+      </div>
+      <div class="tabs" id="rw-tabs">
+        <button type="button" class="tab active" data-filter="semua">Semua</button>
+        <button type="button" class="tab" data-filter="bahaya">Bahaya</button>
+        <button type="button" class="tab" data-filter="aman">Aman</button>
+      </div>
+    </div>
+
+    <section class="rw-list" id="rw-list">
+      <a href="04-hasil.html#bahaya" class="rw-row" data-status="bahaya">
+        <span class="pill bahaya"><i data-lucide="circle-x" class="ic-sm"></i> Bahaya</span>
+        <span class="rw-title mono">bit.ly/hadiah-gratis</span>
+        <span class="rw-meta">Hari ini, 10.24 · Link</span>
+        <i data-lucide="chevron-right" class="ic"></i>
+      </a>
+      <a href="04-hasil.html#waspada" class="rw-row" data-status="waspada">
+        <span class="pill waspada"><i data-lucide="triangle-alert" class="ic-sm"></i> Waspada</span>
+        <span class="rw-title mono">+62 812-xxxx-3321</span>
+        <span class="rw-meta">Kemarin · Nomor</span>
+        <i data-lucide="chevron-right" class="ic"></i>
+      </a>
+      <a href="04-hasil.html#aman" class="rw-row" data-status="aman">
+        <span class="pill aman"><i data-lucide="shield-check" class="ic-sm"></i> Aman</span>
+        <span class="rw-title">Pesan dari bank (SMS)</span>
+        <span class="rw-meta">2 hari lalu · Pesan</span>
+        <i data-lucide="chevron-right" class="ic"></i>
+      </a>
+      <a href="04-hasil.html#bahaya" class="rw-row" data-status="bahaya">
+        <span class="pill bahaya"><i data-lucide="circle-x" class="ic-sm"></i> Bahaya</span>
+        <span class="rw-title">Undangan pernikahan.apk</span>
+        <span class="rw-meta">3 hari lalu · Pesan</span>
+        <i data-lucide="chevron-right" class="ic"></i>
+      </a>
+      <a href="04-hasil.html#aman" class="rw-row" data-status="aman">
+        <span class="pill aman"><i data-lucide="shield-check" class="ic-sm"></i> Aman</span>
+        <span class="rw-title mono">tokopedia.com</span>
+        <span class="rw-meta">5 hari lalu · Link</span>
+        <i data-lucide="chevron-right" class="ic"></i>
+      </a>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="12-script.js"></script>
+</body>
+</html>
