@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asisten CekDulu</title>
+<style>
+:root{--navy:#12264A;--blue:#1D4ED8;--bg:#F4F6FB;--line:#E1E6F0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center}
+.app{width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+header{padding:16px;border-bottom:1px solid var(--line);font-weight:700;font-size:18px}
+header small{display:block;font-weight:400;font-size:12px;color:#4A5A78}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:85%;padding:12px 14px;border-radius:16px;line-height:1.5;font-size:15px;white-space:pre-wrap}
+.bot{background:#EEF1F8;align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.badge{align-self:flex-start;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px}
+.bahaya{background:#FDECEA;color:#A31F18}.waspada{background:#FFF1CC;color:#7A4B00}.aman{background:#E3F4E8;color:#14612F}
+.bar{height:8px;border-radius:4px;background:rgba(0,0,0,.12);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:currentColor}
+#chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 8px}
+#chips button{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:999px;padding:10px 16px;font:600 14px inherit;min-height:44px;cursor:pointer}
+form{display:flex;gap:8px;padding:12px 14px 16px;border-top:1px solid var(--line)}
+input{flex:1;min-height:48px;border:1px solid #C9D1E3;border-radius:24px;padding:0 16px;font:15px inherit}
+.rb{width:48px;height:48px;border-radius:50%;border:1px solid #C9D1E3;background:#fff;color:var(--blue);cursor:pointer;font-size:18px}
+.rb.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.rb.rec{background:#FDECEA;color:#A31F18;border-color:#A31F18}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>Asisten CekDulu<small>Prediksi AI, bukan keputusan hukum</small></header>
+  <div id="log" aria-live="polite"></div>
+  <div id="chips"></div>
+  <form id="f">
+    <input id="in" placeholder="Tempel pesan atau ceritakan kejadiannya…" autocomplete="off" aria-label="Pesan">
+    <button type="button" class="rb" id="cam" aria-label="Unggah screenshot">📷</button>
+    <input type="file" id="file" accept="image/*" hidden>
+    <button type="button" class="rb" id="mic" aria-label="Bicara">🎤</button>
+    <button class="rb go" aria-label="Kirim">➤</button>
+  </form>
+</div>
+<script>
+// Ganti API jika backend di alamat lain, mis. "http://192.168.1.5:5000"
+const API = "";
+let sid = null;
+const log = document.getElementById("log"), chips = document.getElementById("chips"), input = document.getElementById("in");
+
+function add(text, cls){ const d=document.createElement("div"); d.className="b "+cls; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; return d; }
+function badge(a){
+  const names={bahaya:"BAHAYA",waspada:"WASPADA",aman:"AMAN"};
+  const d=document.createElement("div"); d.className="badge "+a.label;
+  d.innerHTML=`${names[a.label]} · skor risiko ${a.score}/100<div class="bar"><i style="width:${a.score}%"></i></div>`;
+  log.appendChild(d); log.scrollTop=log.scrollHeight;
+}
+function setChips(list){ chips.innerHTML=""; (list||[]).forEach(t=>{ const b=document.createElement("button"); b.textContent=t; b.onclick=()=>send(t); chips.appendChild(b); }); }
+
+async function send(text){
+  text=(text||"").trim(); if(!text) return;
+  add(text,"me"); input.value=""; setChips([]);
+  const wait=add("Mengetik…","bot");
+  try{
+    const r=await fetch(API+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,session_id:sid})});
+    const d=await r.json(); sid=d.session_id; wait.remove();
+    if(d.analysis) badge(d.analysis);
+    add(d.reply,"bot"); setChips(d.quick_replies);
+  }catch(e){ wait.textContent="Gagal terhubung ke server. Pastikan backend berjalan."; }
+}
+document.getElementById("f").onsubmit=e=>{e.preventDefault();send(input.value)};
+
+// Unggah screenshot -> OCR + analisis di backend
+const cam=document.getElementById("cam"), file=document.getElementById("file");
+cam.onclick=()=>file.click();
+file.onchange=async()=>{
+  const f=file.files[0]; if(!f) return; file.value=""; add("📷 "+f.name,"me"); setChips([]);
+  const wait=add("Membaca gambar…","bot"); const fd=new FormData(); fd.append("image",f); if(sid) fd.append("session_id",sid);
+  try{ const r=await fetch(API+"/api/analyze-image",{method:"POST",body:fd}); const d=await r.json(); wait.remove();
+    if(d.error){ add(d.error,"bot"); return; } sid=d.session_id; if(d.analysis) badge(d.analysis); add(d.reply,"bot"); setChips(d.quick_replies);
+  }catch(e){ wait.textContent="Gagal mengunggah gambar."; }
+};
+
+// Input suara (Web Speech API, didukung di Chrome/Android)
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition, mic=document.getElementById("mic");
+if(SR){ const rec=new SR(); rec.lang="id-ID"; rec.onresult=e=>{input.value=e.results[0][0].transcript; send(input.value)}; rec.onend=()=>mic.classList.remove("rec");
+  mic.onclick=()=>{mic.classList.add("rec"); rec.start();}; } else { mic.style.display="none"; }
+
+send("halo");
+</script>
+</body>
+</html>

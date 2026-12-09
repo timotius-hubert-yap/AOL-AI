@@ -1,0 +1,28 @@
+{
+  "n_train": 1491,
+  "n_test": 373,
+  "holdout": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "cv5_accuracy_mean": 0.9995,
+  "confusion_matrix": [
+    [
+      143,
+      0
+    ],
+    [
+      0,
+      230
+    ]
+  ],
+  "hard_test": {
+    "accuracy": 0.95,
+    "precision": 0.9091,
+    "recall": 1.0,
+    "f1": 0.9524
+  },
+  "hard_test_n": 20
+}

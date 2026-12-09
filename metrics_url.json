@@ -1,0 +1,62 @@
+{
+  "n_train": 5836,
+  "n_test": 1460,
+  "holdout": {
+    "accuracy": 0.9979,
+    "precision": 0.9987,
+    "recall": 0.9975,
+    "f1": 0.9981
+  },
+  "confusion_matrix": [
+    [
+      667,
+      1
+    ],
+    [
+      2,
+      790
+    ]
+  ],
+  "cv5_accuracy_mean": 0.9984,
+  "hard_test": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "hard_test_n": 26,
+  "top_features": [
+    [
+      "path_len",
+      0.1508
+    ],
+    [
+      "brand_mismatch",
+      0.1154
+    ],
+    [
+      "risky_tld",
+      0.1028
+    ],
+    [
+      "digits_host",
+      0.0772
+    ],
+    [
+      "digit_ratio_host",
+      0.0696
+    ],
+    [
+      "host_entropy",
+      0.0688
+    ],
+    [
+      "hyphens_host",
+      0.0505
+    ],
+    [
+      "is_official",
+      0.0458
+    ]
+  ]
+}
